@@ -1,0 +1,8 @@
+body {
+  font-family: system-ui, sans-serif;
+  max-width: 640px;
+  margin: 4rem auto;
+  padding: 0 1rem;
+  background: #111;
+  color: #eee;
+}

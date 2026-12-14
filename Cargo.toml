@@ -2,9 +2,16 @@
 resolver = "2"
 members = [
     "crates/*",
-    "apps/*",
+    "apps/*",  
+    "xtask",
+] 
+exclude = [
+    "apps/toml-bot",
 ]
 
-[workspace.dependencies]
-# Must match the actual folder name on disk!
+[workspace.dependencies] 
 tl-core = { path = "crates/core" }
+log = "0.4"
+console_log = "1"
+console_error_panic_hook = "0.1"
+wasm-bindgen = "0.2"

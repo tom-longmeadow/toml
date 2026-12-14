@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simulation</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <nav>
+      <a href="/">← Home</a>
+    </nav>
+    <h1>Simulation</h1>
+    <p id="status">Loading Wasm...</p>
+    <canvas id="sim-canvas" width="640" height="480"></canvas>
+
+    <script type="module">
+      import init from "/sim/pkg/toml_bot_sim.js";
+
+      async function run() {
+        await init();
+        document.getElementById("status").textContent = "Simulation running";
+      }
+
+      run();
+    </script>
+  </body>
+</html>
