@@ -1,0 +1,10 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/*",
+    "apps/*",
+]
+
+[workspace.dependencies]
+# Must match the actual folder name on disk!
+tl-core = { path = "crates/core" }

@@ -1,0 +1,16 @@
+{
+  "name": "toml-bot",
+  "compatibility_date": "2026-12-08",
+  "workers_dev": true,
+  "preview_urls": true,
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "public"
+  },
+  "routes": [
+    { "pattern": "toml.bot", "custom_domain": true },
+    { "pattern": "www.toml.bot", "custom_domain": true }
+  ]
+}
