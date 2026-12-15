@@ -1,43 +1,92 @@
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum JobError {
-    NotInitialized,
-    Busy,
-    BufferOverflow,
-    BufferUnderrun,
-    HardwareFault,
-    InvalidState,
+use crate::runnable::Runnable;
+use crate::time_step::TimeStep;
+use crate::error::Error;
+
+pub struct Job<'a> {
+    name: &'static str,
+    runnable: &'a mut dyn Runnable,
+    schedule: JobSchedule,
 }
 
-#[derive(Debug, Clone, Copy, Default)]
-pub struct TimeStep {
-    pub delta_s: f32,
-    pub total_us: u64,
-}
-
-/// 1. Driven by a timer, sleep loop, or UI animation frame (e.g., 1 Hz telemetry, 60 Hz sim).
-pub trait PeriodicJob {
-    fn init(&mut self) -> Result<(), JobError> {
-        Ok(())
+impl<'a> Job<'a> {
+    pub fn new(name: &'static str, runnable: &'a mut dyn Runnable, schedule: JobSchedule) -> Self {
+        Self {
+            name,
+            runnable,
+            schedule,
+        }
     }
 
-    fn tick(&mut self, time: &TimeStep) -> Result<(), JobError>;
-}
-
-/// 2. Driven by a hardware/OS sample buffer clock (e.g., 44.1 kHz DAC, CoreAudio, WebAudio).
-pub trait StreamJob<T = f32> {
-    fn init(&mut self, sample_rate: f32) -> Result<(), JobError> {
-        let _ = sample_rate;
-        Ok(())
+    #[inline(always)]
+    pub const fn name(&self) -> &'static str {
+        self.name
     }
 
-    fn process(&mut self, out: &mut [T]) -> Result<(), JobError>;
-}
-
-/// 3. Driven by an external hardware trigger or discrete message (e.g., IMU data-ready pin, MIDI).
-pub trait InterruptJob<E = ()> {
-    fn init(&mut self) -> Result<(), JobError> {
-        Ok(())
+    #[inline(always)]
+    pub const fn schedule(&self) -> JobSchedule {
+        self.schedule
     }
 
-    fn on_event(&mut self, event: E) -> Result<(), JobError>;
+    /// Runs the underlying `Runnable` if `schedule.is_due(time.tick_count())`.
+    #[inline]
+    pub fn tick(&mut self, time: &TimeStep) -> Result<(), Error> {
+        if self.schedule.is_due(time.tick_count()) {
+            self.runnable.run(time)?;
+        }
+        Ok(())
+    }
 }
+
+
+pub trait AsJob: Runnable {
+    fn as_job(&mut self, schedule: JobSchedule) -> Job<'_>;
+}
+
+
+ 
+#[derive(Debug, Clone, Copy, PartialEq, Eq)] 
+pub struct JobSchedule {
+    tick_mask: u16,
+    phase_offset: u16,
+}
+
+impl Default for JobSchedule {
+    #[inline]
+    fn default() -> Self {
+        Self::every_tick()
+    }
+}
+
+impl JobSchedule {
+    pub const fn every(interval: u16, phase: u16) -> Self {
+        assert!(interval > 0 && interval.is_power_of_two(), "interval must be power of two");
+        assert!(phase < interval, "phase must be less than interval");
+        Self {
+            tick_mask: interval - 1,
+            phase_offset: phase,
+        }
+    }
+
+    pub const fn every_tick() -> Self {
+        Self::every(1, 0)
+    }
+
+    #[inline(always)]
+    pub const fn is_due(&self, tick: u64) -> bool {
+        ((tick as u16) & self.tick_mask) == self.phase_offset
+    }
+
+    #[inline(always)]
+    pub const fn tick_mask(&self) -> u16 {
+        self.tick_mask
+    }
+
+    #[inline(always)]
+    pub const fn phase_offset(&self) -> u16 {
+        self.phase_offset
+    }
+}
+
+
+
+
