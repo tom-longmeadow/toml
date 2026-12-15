@@ -1,0 +1,9 @@
+[package]
+name = "tl-audio"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tl-core.workspace = true
+log.workspace = true
+libm.workspace = true

@@ -11,7 +11,9 @@ exclude = [
 
 [workspace.dependencies] 
 tl-core = { path = "crates/core" }
+tl-audio = { path = "crates/audio" }
 log = "0.4"
 console_log = "1"
 console_error_panic_hook = "0.1"
 wasm-bindgen = "0.2"
+libm = "0.2"
