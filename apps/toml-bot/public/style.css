@@ -6,3 +6,36 @@ body {
   background: #111;
   color: #eee;
 }
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 180px;
+  background: #000;
+  border: 1px solid #333;
+  margin: 1rem 0;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+}
+
+.slider {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.slider-val {
+  min-width: 4.5ch;
+  font-variant-numeric: tabular-nums;
+}
+
+.telemetry-hud {
+  font-family: ui-monospace, monospace;
+  font-size: 0.85rem;
+  color: #8f9ba8;
+}
