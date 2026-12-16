@@ -1,0 +1,15 @@
+{
+  "name": "toml-bot-sequencer",
+  "type": "module",
+  "version": "0.1.0",
+  "files": [
+    "toml_bot_sequencer_bg.wasm",
+    "toml_bot_sequencer.js",
+    "toml_bot_sequencer.d.ts"
+  ],
+  "main": "toml_bot_sequencer.js",
+  "types": "toml_bot_sequencer.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}

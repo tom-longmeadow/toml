@@ -6,10 +6,14 @@ use std::process::{Command, ExitCode};
 /// (Wasm crate directory, output directory relative to repo root)
 const WASM_APPS: &[(&str, &str)] = &[
     ("apps/toml-bot-sim", "apps/toml-bot/public/sim/pkg"),
+    ("apps/toml-bot-sequencer", "apps/toml-bot/public/sequencer/pkg"),
 ];
 
+const DEFAULT_DESKTOP_APP: &str = "desktop-sequencer";
+
 fn main() -> ExitCode {
-    let task = env::args().nth(1);
+    let mut args = env::args().skip(1);
+    let task = args.next();
 
     match task.as_deref() {
         Some("build") => {
@@ -27,13 +31,28 @@ fn main() -> ExitCode {
                 return ExitCode::FAILURE;
             }
         }
+        Some("desktop") => {
+            let app = args.next();
+            if !run_desktop(app.as_deref().unwrap_or(DEFAULT_DESKTOP_APP)) {
+                return ExitCode::FAILURE;
+            }
+        }
         _ => {
-            eprintln!("Usage: cargo xtask <build|dev|deploy>");
+            eprintln!("Usage: cargo xtask <build|dev|deploy|desktop [app]>");
             return ExitCode::FAILURE;
         }
     }
 
     ExitCode::SUCCESS
+}
+
+fn run_desktop(package: &str) -> bool {
+    println!("==> Running desktop app: {package}...");
+    Command::new("cargo")
+        .args(["run", "--release", "-p", package])
+        .status()
+        .map(|s| s.success())
+        .unwrap_or(false)
 }
 
 fn build_all_wasm() -> bool {

@@ -1,0 +1,8 @@
+[package]
+name = "tl-rtos"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+tl-core = { workspace = true }
+ 

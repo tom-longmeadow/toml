@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>toml-bot Sequencer</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #111; color: #eee; padding: 2rem; }
+    canvas { display: block; width: 100%; max-width: 640px; height: 180px; background: #000; border: 1px solid #333; margin: 1rem 0; }
+    .controls { display: flex; gap: 1rem; align-items: center; }
+  </style>
+</head>
+<body>
+  <h2>toml-bot Sequencer</h2>
+  <div class="controls">
+    <button id="toggle">Start Audio</button>
+    <label>Freq: <input id="freq" type="range" min="110" max="880" value="440" /> <span id="freqVal">440 Hz</span></label>
+  </div>
+  <canvas id="scope" width="640" height="180"></canvas>
+
+  <script type="module">
+    import init, { WebSequencer } from "./pkg/toml_bot_sequencer.js";
+
+    await init();
+
+    const canvas = document.getElementById("scope");
+    let ctx, seq, node;
+
+    function draw() {
+      if (seq) seq.render();
+      requestAnimationFrame(draw);
+    }
+    requestAnimationFrame(draw);
+
+    document.getElementById("toggle").onclick = async (e) => {
+      if (!ctx) {
+        ctx = new AudioContext();
+        seq = await WebSequencer.create(canvas, ctx.sampleRate);
+        node = ctx.createScriptProcessor(512, 0, 1);
+        node.onaudioprocess = (ev) => {
+          seq.process(performance.now() * 1000.0, ev.outputBuffer.getChannelData(0));
+        };
+        node.connect(ctx.destination);
+        e.target.textContent = "Running";
+      } else if (ctx.state === "suspended") {
+        await ctx.resume();
+        e.target.textContent = "Running";
+      } else {
+        await ctx.suspend();
+        e.target.textContent = "Paused";
+      }
+    };
+
+    document.getElementById("freq").oninput = (e) => {
+      const f = Number(e.target.value);
+      document.getElementById("freqVal").textContent = `${f} Hz`;
+      if (seq) seq.set_freq(f);
+    };
+  </script>
+</body>
+</html>
