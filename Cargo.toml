@@ -13,6 +13,7 @@ exclude = [
 tl-core = { path = "crates/core" }
 tl-audio = { path = "crates/audio" }
 tl-rtos = { path = "crates/rtos" }
+tl-web-ui = { path = "crates/web-ui" }
 log = "0.4"
 console_log = "1"
 console_error_panic_hook = "0.1"

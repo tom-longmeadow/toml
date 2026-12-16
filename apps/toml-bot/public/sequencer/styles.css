@@ -1,0 +1,29 @@
+ 
+body {
+  font-family: system-ui, sans-serif;
+  background: #111;
+  color: #eee;
+  padding: 2rem;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  height: 180px;
+  background: #000;
+  border: 1px solid #333;
+  margin: 1rem 0;
+}
+
+.controls {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.telemetry-hud {
+  font-family: ui-monospace, monospace;
+  font-size: 0.85rem;
+  color: #8f9ba8;
+}

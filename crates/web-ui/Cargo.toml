@@ -1,0 +1,19 @@
+[package]
+name = "tl-web-ui"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+tl-rtos.workspace = true
+wasm-bindgen.workspace = true
+web-sys = { version = "0.3", features = [
+    "Document",
+    "Element",
+    "HtmlElement",
+    "HtmlButtonElement",
+    "HtmlInputElement",
+    "HtmlCanvasElement",
+    "Node",
+] }
+ 
+ 

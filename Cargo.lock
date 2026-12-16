@@ -828,6 +828,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "tl-web-ui"
+version = "0.1.0"
+dependencies = [
+ "tl-rtos",
+ "wasm-bindgen",
+ "web-sys",
+]
+
+[[package]]
 name = "tokio"
 version = "1.54.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -842,6 +851,7 @@ version = "0.1.0"
 dependencies = [
  "tl-core",
  "tl-rtos",
+ "tl-web-ui",
  "wasm-bindgen",
  "wasm-bindgen-futures",
  "web-sys",
