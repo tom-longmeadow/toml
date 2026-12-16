@@ -118,7 +118,7 @@ impl TelemetryHud {
 
     pub fn update(&self, telem: &WorkerTelemetry) {
         self.el.set_text_content(Some(&format!(
-            "CPU: {:.1}% | Rate: {:.0} Hz | Skips: {}",
+            "CPU: {:.2}% | Rate: {:.0} Hz | Skips: {}",
             telem.utilization, telem.hz, telem.skip_count
         )));
     }
