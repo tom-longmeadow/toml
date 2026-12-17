@@ -1,15 +1,23 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <title>toml-bot Sequencer</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sequencer — toml-bot</title>
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
-  <main id="app"></main>
+  <nav class="page-nav">
+    <a href="/">Home</a>
+    <a href="/sequencer/" aria-current="page">Sequencer</a>
+  </nav>
+  <header class="page-header">
+    <h1>Sequencer</h1>
+  </header>
+  <main id="app" class="page-content"></main>
   <script type="module">
     import init from "/sequencer/pkg/toml_bot_sequencer.js";
-    await init();
+    init();
   </script>
 </body>
 </html>

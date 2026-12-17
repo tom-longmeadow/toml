@@ -1,0 +1,15 @@
+{
+  "name": "toml-bot-synthesizer",
+  "type": "module",
+  "version": "0.1.0",
+  "files": [
+    "toml_bot_synthesizer_bg.wasm",
+    "toml_bot_synthesizer.js",
+    "toml_bot_synthesizer.d.ts"
+  ],
+  "main": "toml_bot_synthesizer.js",
+  "types": "toml_bot_synthesizer.d.ts",
+  "sideEffects": [
+    "./snippets/*"
+  ]
+}

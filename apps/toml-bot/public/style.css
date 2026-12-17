@@ -1,41 +1,147 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
 body {
   font-family: system-ui, sans-serif;
   max-width: 640px;
-  margin: 4rem auto;
+  margin: 1.5rem auto;
   padding: 0 1rem;
   background: #111;
   color: #eee;
 }
 
+.page-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid #333;
+}
+
+.page-nav a {
+  color: #8f9ba8;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.page-nav a:hover,
+.page-nav a[aria-current="page"] {
+  color: #eee;
+}
+
+.page-header h1 {
+  margin: 0 0 1rem 0;
+  font-size: 1.5rem;
+}
+
+.page-content {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem 0 1.5rem;
+}
+
 canvas {
   display: block;
   width: 100%;
-  height: 180px;
+  height: 150px;
   background: #000;
   border: 1px solid #333;
   margin: 1rem 0;
+  touch-action: none;
 }
 
 .controls {
   display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  align-items: center;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+button {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  background: #222;
+  color: #eee;
+  border: 1px solid #333;
+  border-radius: 6px;
+  cursor: pointer;
 }
 
 .slider {
-  display: inline-flex;
+  display: flex;
   gap: 0.5rem;
   align-items: center;
+  min-height: 44px;
+}
+
+.slider input[type="range"] {
+  flex: 1;
 }
 
 .slider-val {
   min-width: 4.5ch;
+  text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
 .telemetry-hud {
   font-family: ui-monospace, monospace;
   font-size: 0.85rem;
+  color: #8f9ba8;
+}
+
+@media (min-width: 640px) {
+  body {
+    margin: 4rem auto;
+  }
+
+  canvas {
+    height: 180px;
+  }
+
+  .controls {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .slider {
+    display: inline-flex;
+  }
+
+  .slider input[type="range"] {
+    flex: initial;
+  }
+}
+
+.app-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.app-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 1rem;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 6px;
+  color: #eee;
+  text-decoration: none;
+}
+
+.app-card:hover {
+  border-color: #666;
+}
+
+.app-card span {
+  font-size: 0.9rem;
   color: #8f9ba8;
 }

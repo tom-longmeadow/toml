@@ -1,0 +1,12 @@
+[package]
+name = "tl-wgpu"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+wgpu = { workspace = true, features = ["wgsl"] }
+wasm-bindgen.workspace = true
+web-sys = { workspace = true, features = ["HtmlCanvasElement"] }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wgpu = { workspace = true, features = ["webgpu", "webgl"] }

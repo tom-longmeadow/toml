@@ -4,16 +4,26 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+tl-core.workspace = true
 tl-rtos.workspace = true
+tl-wgpu.workspace = true
+tl-audio.workspace = true
 wasm-bindgen.workspace = true
-web-sys = { version = "0.3", features = [
+wasm-bindgen-futures.workspace = true
+web-sys = { workspace = true, features = [
+    "Window",
     "Document",
     "Element",
     "HtmlElement",
     "HtmlButtonElement",
     "HtmlInputElement",
     "HtmlCanvasElement",
-    "Node",
+    "Event",
+    "Performance",
+    "AudioContext",
+    "AudioContextState",
+    "AudioDestinationNode",
+    "AudioBuffer",
+    "AudioProcessingEvent",
+    "ScriptProcessorNode",
 ] }
- 
- 
