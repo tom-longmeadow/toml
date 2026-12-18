@@ -118,6 +118,13 @@ button {
   }
 }
 
+.synth-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
 .app-list {
   display: flex;
   flex-direction: column;
@@ -143,5 +150,213 @@ button {
 
 .app-card span {
   font-size: 0.9rem;
+  color: #8f9ba8;
+}
+
+/* Compact ADSR Widget (fills parent width) */
+.adsr-widget {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 100%;
+  padding: 0.5rem;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 6px;
+}
+
+.adsr-widget h3 {
+  margin: 0 0 0.15rem 0;
+  font-size: 0.85rem;
+  color: #eee;
+}
+
+.adsr-widget canvas {
+  width: 100%;
+  height: 64px;
+  margin: 0 0 0.25rem 0;
+  border-radius: 4px;
+}
+
+.adsr-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.adsr-widget .slider {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 22px;
+  font-size: 0.75rem;
+}
+
+.adsr-label {
+  width: 0.85rem;
+  font-weight: 600;
+  color: #8f9ba8;
+}
+
+.adsr-widget .slider input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.adsr-num {
+  width: 38px;
+  padding: 1px 3px;
+  font-family: ui-monospace, monospace;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  background: #111;
+  color: #eee;
+  border: 1px solid #333;
+  border-radius: 3px;
+  -moz-appearance: textfield;
+}
+
+.adsr-num:focus {
+  outline: none;
+  border-color: #666;
+}
+
+.adsr-num::-webkit-outer-spin-button,
+.adsr-num::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.adsr-unit {
+  width: 0.5rem;
+  font-size: 0.65rem;
+  color: #8f9ba8;
+}
+
+/* Compact Single-Column AdditivePatch Widget (20% wider: 200px -> 240px) */
+.patch-widget {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: 240px;
+  padding: 0.5rem;
+  background: #1a1a1a;
+  border: 1px solid #333;
+  border-radius: 6px;
+}
+
+.patch-widget h3 {
+  margin: 0;
+  font-size: 0.85rem;
+  color: #eee;
+}
+
+.patch-master {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Make embedded ADSR card flush inside the single column */
+.patch-widget .adsr-widget {
+  width: 100%;
+  padding: 0.35rem 0 0 0;
+  background: transparent;
+  border: none;
+  border-top: 1px solid #2a2a2a;
+  border-radius: 0;
+}
+
+.patch-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  max-height: 112px;
+  overflow-y: auto;
+  padding-top: 0.35rem;
+  border-top: 1px solid #2a2a2a;
+}
+
+.patch-slot-row {
+  display: flex;
+  gap: 0.2rem;
+}
+
+.patch-slot-btn,
+.patch-slot-act {
+  min-height: 20px;
+  padding: 0 0.35rem;
+  font-size: 0.7rem;
+  border-radius: 3px;
+}
+
+.patch-slot-btn {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+  background: #141414;
+  color: #bbb;
+}
+
+.patch-slot-row.is-selected .patch-slot-btn {
+  border-color: #f2a633;
+  color: #fff;
+  background: #26221b;
+}
+
+.patch-slot-act {
+  width: 20px;
+  padding: 0;
+  text-align: center;
+  font-weight: bold;
+}
+
+.patch-params {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid #2a2a2a;
+}
+
+.patch-widget .slider {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 22px;
+  font-size: 0.75rem;
+}
+
+.patch-widget .slider input[type="range"] {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+
+.patch-param-label {
+  width: 2.4rem;
+  font-weight: 600;
+  color: #8f9ba8;
+}
+
+.patch-type-select {
+  flex: 1;
+  min-width: 0;
+  height: 20px;
+  padding: 0 3px;
+  font-size: 0.7rem;
+  background: #111;
+  color: #eee;
+  border: 1px solid #333;
+  border-radius: 3px;
+}
+
+.patch-empty-msg {
+  font-size: 0.7rem;
   color: #8f9ba8;
 }

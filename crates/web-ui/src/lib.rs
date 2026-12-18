@@ -1,5 +1,4 @@
- 
-
+pub mod adsr;
 pub mod button;
 pub mod canvas;
 pub mod div;
@@ -7,8 +6,15 @@ pub mod heading;
 pub mod page;
 pub mod slider;
 pub mod synth;
-pub mod telemetry;
+pub mod telemetry; 
+pub mod additive_patch;
+pub mod num_slider;
+pub mod select_row;
+pub mod span;
+pub mod dom;
 
+pub use additive_patch::*;
+pub use adsr::*;
 pub use button::*;
 pub use canvas::*;
 pub use div::*;
@@ -17,3 +23,7 @@ pub use page::*;
 pub use slider::*;
 pub use synth::*;
 pub use telemetry::*;
+pub use num_slider::*;
+pub use select_row::*;
+pub use span::*;
+pub use dom::*;

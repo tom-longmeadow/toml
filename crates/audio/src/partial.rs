@@ -1,10 +1,16 @@
 use crate::envelope::{AdsrParams, AdsrState};
 use crate::noise::WhiteNoise;
+use crate::harmonics::HarmonicInterval;
 
 #[derive(Clone, Copy)]
 pub enum PartialConfig {
     Harmonic {
         ratio: f32,
+        gain: f32,
+        adsr: AdsrParams,
+    },
+    HarmonicSeries {
+        interval: HarmonicInterval,
         gain: f32,
         adsr: AdsrParams,
     },
@@ -25,6 +31,86 @@ pub enum PartialConfig {
         adsr: AdsrParams,
     },
 }
+impl PartialConfig {
+    pub const fn gain(self) -> f32 {
+        match self {
+            Self::Harmonic { gain, .. }
+            | Self::HarmonicSeries { gain, .. }
+            | Self::Noise { gain, .. }
+            | Self::Sample { gain, .. } => gain,
+            Self::Fm { .. } => 0.5,
+        }
+    }
+
+    pub const fn effective_ratio(self, fallback: f32) -> f32 {
+        match self {
+            Self::Harmonic { ratio, .. } | Self::Fm { ratio, .. } => ratio,
+            Self::HarmonicSeries { interval, .. } => interval.ratio(),
+            _ => fallback,
+        }
+    }
+
+    /// Converts this partial to another kind while preserving ADSR, gain, and ratio.
+    pub fn into_kind(self, kind_idx: usize, fallback_ratio: f32) -> Self {
+        let adsr = self.adsr();
+        let gain = self.gain();
+        let ratio = self.effective_ratio(fallback_ratio);
+        match kind_idx {
+            1 => Self::HarmonicSeries {
+                interval: HarmonicInterval::nearest(ratio),
+                gain,
+                adsr,
+            },
+            2 => Self::Fm { ratio, index: 1.0, adsr },
+            3 => Self::Noise { gain, adsr },
+            _ => Self::Harmonic { ratio, gain, adsr },
+        }
+    }
+ 
+    pub const fn adsr(self) -> AdsrParams {
+        match self {
+            Self::Harmonic { adsr, .. }
+            | Self::HarmonicSeries { adsr, .. }
+            | Self::Fm { adsr, .. }
+            | Self::Noise { adsr, .. }
+            | Self::Sample { adsr, .. } => adsr,
+        }
+    }
+
+    pub fn set_adsr(&mut self, new_adsr: AdsrParams) {
+        match self {
+            Self::Harmonic { adsr, .. }
+            | Self::HarmonicSeries { adsr, .. }
+            | Self::Fm { adsr, .. }
+            | Self::Noise { adsr, .. }
+            | Self::Sample { adsr, .. } => *adsr = new_adsr,
+        }
+    }
+}
+
+impl core::fmt::Display for PartialConfig {
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
+        match *self {
+            Self::Harmonic { ratio, gain, .. } => {
+                write!(f, "Harm ×{ratio:.2} ({gain:.2})")
+            }
+            Self::HarmonicSeries { interval, gain, .. } => {
+                let (n, d) = interval.ratio_fraction();
+                write!(f, "{n}/{d} {} ({gain:.2})", interval.name())
+            }
+            Self::Fm { ratio, index, .. } => {
+                write!(f, "FM ×{ratio:.2} (idx {index:.2})")
+            }
+            Self::Noise { gain, .. } => {
+                write!(f, "Noise ({gain:.2})")
+            }
+            Self::Sample { gain, .. } => {
+                write!(f, "Sample ({gain:.2})")
+            }
+        }
+    }
+}
+
 
 #[derive(Clone, Copy)]
 pub struct Patch<const MAX_PARTIALS: usize> {
@@ -74,6 +160,16 @@ impl PartialState {
             PartialConfig::Harmonic { ratio, gain, ref adsr } => {
                 let env = self.env.next_sample(adsr, inv_sr);
                 let partial_freq = base_freq_hz * ratio;
+                if env <= 0.0 || partial_freq >= 0.5 / inv_sr {
+                    return (0.0, 0.0);
+                }
+                let out = libm::sinf(self.phase + pm_in) * gain * env;
+                self.advance_phase(partial_freq, inv_sr);
+                (out, 0.0)
+            }
+            PartialConfig::HarmonicSeries { interval, gain, ref adsr } => {
+                let env = self.env.next_sample(adsr, inv_sr);
+                let partial_freq = base_freq_hz * interval.ratio();
                 if env <= 0.0 || partial_freq >= 0.5 / inv_sr {
                     return (0.0, 0.0);
                 }

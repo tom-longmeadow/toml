@@ -3,8 +3,7 @@
 export const memory: WebAssembly.Memory;
 export const start: () => void;
 export const wasm_bindgen__convert__closures_____invoke__h0bc13ea930fd8ee3: (a: number, b: number, c: any) => [number, number];
-export const wasm_bindgen__convert__closures_____invoke__he7d3899cbecc2f9f: (a: number, b: number, c: any) => void;
-export const wasm_bindgen__convert__closures_____invoke__h6d210a96aee5b522: (a: number, b: number) => void;
+export const wasm_bindgen__convert__closures_____invoke__h5171de372668e8a7: (a: number, b: number) => void;
 export const __wbindgen_malloc: (a: number, b: number) => number;
 export const __wbindgen_realloc: (a: number, b: number, c: number, d: number) => number;
 export const __wbindgen_free: (a: number, b: number, c: number) => void;

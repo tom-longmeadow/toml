@@ -135,3 +135,26 @@ impl<V: Voice, const VOICES: usize> VoicePool<V, VOICES> {
         oldest_idx
     }
 }
+
+
+pub trait SoundSource {
+    fn note_on(&mut self, note: u8, freq_hz: f32, format: AudioFormat);
+    fn note_off(&mut self, note: u8);
+    fn all_notes_off(&mut self);
+    fn render(&mut self, format: AudioFormat, scratch: &mut [f32], output: &mut [f32]);
+}
+
+impl<V: Voice, const VOICES: usize> SoundSource for VoicePool<V, VOICES> {
+    fn note_on(&mut self, note: u8, freq_hz: f32, format: AudioFormat) {
+        self.note_on(note, freq_hz, format);
+    }
+    fn note_off(&mut self, note: u8) {
+        self.note_off(note);
+    }
+    fn all_notes_off(&mut self) {
+        self.all_notes_off();
+    }
+    fn render(&mut self, format: AudioFormat, scratch: &mut [f32], output: &mut [f32]) {
+        self.render(format, scratch, output);
+    }
+}

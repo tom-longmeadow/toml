@@ -13,5 +13,16 @@ pub mod effect;
 pub mod formant;
 pub mod patch;
 pub mod voice_pool;
+pub mod master_fx;
+pub mod harmonics;
 
+pub use effect::{AudioEffect, MasterEffect};
+pub use envelope::{AdsrParams, AdsrState};
+pub use format::AudioFormat;
+pub use partial::PartialConfig;
+pub use patch::{Patch, AdditivePatch};
+pub use source::AudioSource;
+pub use synth::{Synth, midi_to_hz};
+pub use voice_pool::{SoundSource, VoicePool};
+pub use harmonics::{HarmonicInterval};
  

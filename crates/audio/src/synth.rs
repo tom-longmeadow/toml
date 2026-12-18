@@ -1,77 +1,96 @@
-// use core::f32::consts::TAU;
-// use crate::{AudioSource, noise::WhiteNoise};
+use crate::effect::MasterEffect;
+use crate::format::AudioFormat;
+use crate::voice_pool::SoundSource;
 
-// pub struct HybridVoice<const HARMONICS: usize> {
-//     pub freq_hz: f32,
-//     pub sample_rate: f32,
-//     phases: [f32; HARMONICS],
-//     pub ratios: [f32; HARMONICS],
-//     pub amps: [f32; HARMONICS],
-//     // FM transient state
-//     mod_phase: f32,
-//     pub mod_ratio: f32,
-//     pub fm_amount: f32,
-//     pub fm_index: f32,
-//     pub fm_decay: f32,
-//     // Attack noise burst
-//     noise: WhiteNoise,
-//     pub noise_amount: f32,
-//     pub noise_env: f32,
-//     pub noise_decay: f32,
-// }
+/// Converts MIDI note number (0..=127) to frequency in Hz (A4 = 69 = 440.0 Hz)
+#[inline]
+pub fn midi_to_hz(note: u8) -> f32 {
+    440.0 * libm::powf(2.0, ((note as f32) - 69.0) / 12.0)
+}
 
-// impl<const HARMONICS: usize> HybridVoice<HARMONICS> {
-//     pub fn new(
-//         freq_hz: f32,
-//         ratios: [f32; HARMONICS],
-//         amps: [f32; HARMONICS],
-//         sample_rate: f32,
-//     ) -> Self {
-//         Self {
-//             freq_hz,
-//             sample_rate,
-//             phases: [0.0; HARMONICS],
-//             ratios,
-//             amps,
-//             mod_phase: 0.0,
-//             mod_ratio: 2.0,
-//             fm_amount: 1.5,
-//             fm_index: 1.5,
-//             fm_decay: 0.9992,
-//             noise: WhiteNoise::new(0x9E37_79B9, 0.25),
-//             noise_amount: 0.35,
-//             noise_env: 0.35,
-//             noise_decay: 0.997,
-//         }
-//     }
+pub struct Synth<'a> {
+    pub parts: &'a mut [&'a mut dyn SoundSource],
+    pub master_effects: &'a mut [&'a mut dyn MasterEffect],
+    pub voice_scratch: &'a mut [f32],
+    pub mix_bus: &'a mut [f32],
+    pub master_gain: f32,
+}
 
-//     pub fn trigger(&mut self, freq_hz: f32) {
-//         self.freq_hz = freq_hz;
-//         self.fm_index = self.fm_amount;
-//         self.noise_env = self.noise_amount;
-//     }
-// }
+impl<'a> Synth<'a> {
+    pub fn new(
+        parts: &'a mut [&'a mut dyn SoundSource],
+        master_effects: &'a mut [&'a mut dyn MasterEffect],
+        voice_scratch: &'a mut [f32],
+        mix_bus: &'a mut [f32],
+    ) -> Self {
+        Self {
+            parts,
+            master_effects,
+            voice_scratch,
+            mix_bus,
+            master_gain: 0.8,
+        }
+    }
 
-// impl<const HARMONICS: usize> AudioSource for HybridVoice<HARMONICS> {
-//     fn render(&mut self, output: &mut [f32]) {
-//         let inv_sr = 1.0 / self.sample_rate;
-//         for s in output.iter_mut() {
-//             let mod_sig = libm::sinf(self.mod_phase) * self.fm_index;
-//             self.mod_phase = (self.mod_phase + TAU * self.freq_hz * self.mod_ratio * inv_sr) % TAU;
-//             self.fm_index *= self.fm_decay;
+    pub fn note_on(&mut self, part_idx: usize, note: u8, format: AudioFormat) {
+        if let Some(part) = self.parts.get_mut(part_idx) {
+            part.note_on(note, midi_to_hz(note), format);
+        }
+    }
 
-//             let mut sum = 0.0;
-//             for i in 0..HARMONICS {
-//                 let pm = if i == 0 { mod_sig } else { 0.0 };
-//                 sum += libm::sinf(self.phases[i] + pm) * self.amps[i];
-//                 self.phases[i] =
-//                     (self.phases[i] + TAU * self.freq_hz * self.ratios[i] * inv_sr) % TAU;
-//             }
+    pub fn note_off(&mut self, part_idx: usize, note: u8) {
+        if let Some(part) = self.parts.get_mut(part_idx) {
+            part.note_off(note);
+        }
+    }
 
-//             let burst = self.noise.next_sample() * self.noise_env;
-//             self.noise_env *= self.noise_decay;
+    pub fn all_notes_off(&mut self) {
+        for part in self.parts.iter_mut() {
+            part.all_notes_off();
+        }
+    }
 
-//             *s = (sum + burst) * 0.25;
-//         }
-//     }
-// }
+    pub fn render(&mut self, format: AudioFormat, output: &mut [f32]) {
+        let frames = (format.frames as usize)
+            .min(self.voice_scratch.len())
+            .min(self.mix_bus.len());
+
+        let mut block_format = format;
+        block_format.frames = frames as u16;
+
+        let scratch = &mut self.voice_scratch[..frames];
+        let mix = &mut self.mix_bus[..frames];
+        mix.fill(0.0);
+
+        // 1. Render all registered voice pools (additive, waveguide, etc.)
+        for part in self.parts.iter_mut() {
+            part.render(block_format, scratch, mix);
+        }
+
+        // 2. Run all registered master effects in series
+        for fx in self.master_effects.iter_mut() {
+            fx.process(block_format, mix);
+        }
+
+        // 3. Apply master gain and write mono or interleaved stereo
+        let gain = self.master_gain;
+        match format.channels {
+            1 => {
+                for (out, &s) in output[..frames].iter_mut().zip(mix.iter()) {
+                    *out = s * gain;
+                }
+            }
+            2 => {
+                for (i, &s) in mix.iter().enumerate() {
+                    let idx = i * 2;
+                    if idx + 1 < output.len() {
+                        let val = s * gain;
+                        output[idx] = val;
+                        output[idx + 1] = val;
+                    }
+                }
+            }
+            _ => {}
+        }
+    }
+}

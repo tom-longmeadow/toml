@@ -843,7 +843,9 @@ name = "toml-bot-synthesizer"
 version = "0.1.0"
 dependencies = [
  "tl-web-ui",
+ "tl-wgpu",
  "wasm-bindgen",
+ "wasm-bindgen-futures",
 ]
 
 [[package]]

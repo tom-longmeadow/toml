@@ -17,6 +17,8 @@ web-sys = { workspace = true, features = [
     "HtmlElement",
     "HtmlButtonElement",
     "HtmlInputElement",
+    "HtmlSelectElement",
+    "HtmlOptionElement",
     "HtmlCanvasElement",
     "Event",
     "Performance",

@@ -20,6 +20,17 @@ pub struct AdsrParams {
     pub release_sec: f32,
 }
 
+impl Default for AdsrParams {
+    fn default() -> Self {
+        Self {
+            attack_sec: 0.01,
+            decay_sec: 0.2,
+            sustain_level: 0.7,
+            release_sec: 0.3,
+        }
+    }
+}
+
 /// Per-voice / per-partial runtime state (8 bytes)
 #[derive(Clone, Copy, Default)]
 pub struct AdsrState {
