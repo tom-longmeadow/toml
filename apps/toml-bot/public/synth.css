@@ -1,0 +1,217 @@
+.synth-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+/* Envelope Module */
+.adsr-widget {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  width: 100%;
+  padding: 0.5rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+}
+
+.env-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.15rem;
+}
+
+.env-header h3,
+.adsr-widget h3 {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+}
+
+.adsr-widget canvas {
+  width: 100%;
+  height: 64px;
+  margin: 0 0 0.25rem 0;
+  border-radius: var(--radius-md);
+}
+
+.adsr-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.adsr-label {
+  width: 3.8rem;
+  flex-shrink: 0;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.env-header-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Make PartialWidget and its parameter panels span the full available width */
+.partial-widget,
+.partial-params,
+.partial-series-gain {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.partial-params {
+  gap: 0.35rem;
+}
+
+/* Single-Column AdditivePatch Module */
+.patch-widget {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  width: 240px;
+  padding: 0.5rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+}
+
+.patch-widget h3 {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-primary);
+}
+
+.patch-master {
+  display: flex;
+  flex-direction: column;
+}
+
+.patch-widget .adsr-widget {
+  width: 100%;
+  padding: 0.35rem 0 0 0;
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--border-subtle);
+  border-radius: 0;
+}
+
+.patch-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  max-height: 112px;
+  overflow-y: auto;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.patch-slot-row {
+  display: flex;
+  gap: 0.2rem;
+}
+
+.patch-slot-btn,
+.patch-slot-act {
+  min-height: 20px;
+  padding: 0 0.35rem;
+  font-size: 0.7rem;
+  border-radius: var(--radius-sm);
+}
+
+.patch-slot-btn {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+  background: #141414;
+  color: var(--text-secondary);
+}
+
+.patch-slot-row.is-selected .patch-slot-btn {
+  border-color: var(--accent);
+  color: #fff;
+  background: var(--bg-selected);
+}
+
+.patch-slot-act {
+  width: 20px;
+  padding: 0;
+  text-align: center;
+  font-weight: bold;
+}
+
+.patch-params {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.patch-param-label {
+  width: 2.4rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.patch-empty-msg {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+/* Full-width Interval and Octave rows */
+.tl-series-interval-row,
+.tl-series-octave-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 0.35rem;
+}
+
+/* Align labels (`Interval`, `Octave`) with slider labels (`Gain`) */
+.tl-series-interval-row > .tl-select-label,
+.tl-series-octave-row > .tl-select-row > .tl-select-label {
+  min-width: 3.5rem;
+  flex-shrink: 0;
+}
+
+/* Filtered Interval dropdown expands to fill the rest of the Interval row */
+.tl-interval-variant-slot,
+.tl-interval-variant-slot > .tl-select-row,
+.tl-interval-variant-slot .tl-dropdown,
+.tl-interval-variant-slot .tl-select {
+  display: flex;
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+}
+
+/* Octave dropdown expands to fill the Octave row before the readout */
+.tl-series-octave-row > .tl-select-row,
+.tl-series-octave-row .tl-dropdown,
+.tl-series-octave-row .tl-select {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.tl-series-readout {
+  flex-shrink: 0;
+  margin-left: 0.35rem;
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  white-space: nowrap;
+}

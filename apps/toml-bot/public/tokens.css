@@ -1,0 +1,25 @@
+:root {
+  --bg-body: #111;
+  --bg-surface: #1a1a1a;
+  --bg-input: #111;
+  --bg-btn: #222;
+  --bg-selected: #26221b;
+
+  --border-subtle: #2a2a2a;
+  --border-default: #333;
+  --border-hover: #666;
+
+  --text-primary: #eee;
+  --text-secondary: #bbb;
+  --text-muted: #8f9ba8;
+
+  --accent: #f2a633;
+  --slider-accent: #8f9ba8;
+
+  --font-sans: system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
+
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+}

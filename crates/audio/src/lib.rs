@@ -17,12 +17,13 @@ pub mod master_fx;
 pub mod harmonics;
 
 pub use effect::{AudioEffect, MasterEffect};
-pub use envelope::{AdsrParams, AdsrState};
+pub use envelope::{AdsrParams, AdParams, ArParams, DahdsrParams, 
+    EnvelopeParams, EnvelopeKind, EnvelopeStage, EnvelopeState};
 pub use format::AudioFormat;
-pub use partial::PartialConfig;
-pub use patch::{Patch, AdditivePatch};
+pub use partial::*;
+//pub use patch::{Patch, AdditivePatch};
 pub use source::AudioSource;
-pub use synth::{Synth, midi_to_hz};
-pub use voice_pool::{SoundSource, VoicePool};
-pub use harmonics::{HarmonicInterval};
+//pub use synth::{Synth, midi_to_hz};
+//pub use voice_pool::{SoundSource, VoicePool};
+pub use harmonics::{HarmonicInterval, IntervalFamily};
  
